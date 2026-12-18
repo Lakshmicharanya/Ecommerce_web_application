@@ -7,7 +7,7 @@ ShopZone is a web-based e-commerce application developed using Python Flask. It 
 
 - **Frontend:** HTML5, CSS3, JavaScript
 - **Backend:** Python, Flask
-- **Database:** PostgreSQL
+- **Database:** MySQL
 - **Tools:** VS Code, Git, GitHub
 
 ## Features
