@@ -20,7 +20,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app.secret_key = "chinni111"
+app.secret_key = os.getenv("SECRET_KEY")
 # logging configuration
 logging.basicConfig(
     filename='app.log',
@@ -68,12 +68,12 @@ def razorpay_client():
     try:
         key = os.getenv('RAZORPAY_KEY_ID')
         secret_key = os.getenv('RAZORPAY_KEY_SECRET')
-        print(key, secret_key)
+        
         if not secret_key or not key:
             return "Not able to get razorpay keys from .env"
         
         client = razorpay.Client(auth=(key, secret_key))
-        print(client )
+       
        
         return client
     except Exception as e:
@@ -438,7 +438,7 @@ def profile():
 @app.route('/profile/edit',methods=['GET','POST'])
 @user_required
 def edit_profile():
-    from database.connection import DatabaseConnction
+    from database.connection import DatabaseConnection
     if request.method=='GET':
         _,user=UserQueries.getUser(session['id'])
         return render_template('user/edit_profile.html',user=user or {})
@@ -448,7 +448,7 @@ def edit_profile():
     gender=request.form.get('gender','').strip()
 
 
-    db=DatabaseConnction()
+    db=DatabaseConnection()
     cur=db.cursor()
     try:
         cur.execute('UPDATE users SET username=%s,phone=%s, dateofbirth=%s, gender=%s WHERE userid=%s',(name,phone,dob, gender, session['id']))

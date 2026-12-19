@@ -1,4 +1,15 @@
-.env
+
+# Python environment
+e_env/
 venv/
 __pycache__/
 *.pyc
+
+# Environment variables and secrets
+.env
+
+# Logs
+app.log
+
+# IDE
+.vscode/
